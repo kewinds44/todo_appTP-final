@@ -72,7 +72,7 @@ function createTodoItem(text, completed = false) {
   //   - type "button"
   button.type = "button";
   //   - textContent "✕"
-button.textContent = "✕";
+  button.textContent = "✕";
 
 
   // TODO : ajoute la checkbox, le span et le bouton au li (li.append(...))
@@ -115,15 +115,27 @@ form.addEventListener("submit", (event) => {
 
 list.addEventListener("click", (event) => {
   // TODO : si event.target a la classe "delete-btn" (classList.contains) :
-  //   1. supprime son <li> parent  ->  event.target.closest("li").remove()
-  //   2. updateCounter() et saveTodos()
+  if (event.target.classList.contains("delete-btn")) {
+    //  1. supprime son <li> parent  ->  event.target.closest("li").remove()  
+    event.target.closest("li").remove();
+    //  2. updateCounter() et saveTodos()  
+    updateCounter();
+    saveTodos();
+  }
+
 });
 
 list.addEventListener("change", (event) => {
   // TODO : si event.target est une checkbox (event.target.type === "checkbox") :
+  if (event.target.type === "checkbox") {
   //   1. bascule la classe "completed" sur son <li> :
   //        event.target.closest("li").classList.toggle("completed", event.target.checked)
+      event.target.closest("li").classList.toggle("completed", event.target.checked)
   //   2. updateCounter() et saveTodos()
+      updateCounter();
+      saveTodos();
+  }
+  
 });
 
 
