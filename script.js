@@ -51,21 +51,32 @@ function hideError() {
 function createTodoItem(text, completed = false) {
   const li = document.createElement("li");
   // TODO : si `completed` est vrai, ajoute la classe "completed" au li (classList.add)
+  if (completed === true) {
+    li.classList.add("completed")
+  }
 
   const checkbox = document.createElement("input");
   checkbox.type = "checkbox";
   // TODO : règle checkbox.checked pour qu'elle corresponde à `completed`
+  checkbox.checked = completed;
 
   const span = document.createElement("span");
   span.className = "todo-text";
   // TODO : mets `text` dans le span (utilise textContent, pas innerHTML)
+  span.textContent = text;
 
   // TODO : crée le <button> de suppression :
+  const button = document.createElement("button");
   //   - className "delete-btn"
+  button.className = "delete-btn";
   //   - type "button"
+  button.type = "button";
   //   - textContent "✕"
+button.textContent = "✕";
+
 
   // TODO : ajoute la checkbox, le span et le bouton au li (li.append(...))
+  li.append(checkbox, span, button);
 
   return li;
 }
