@@ -91,6 +91,13 @@ Complète le fichier `README.md` fourni (il remplace celui de ton dépôt) : tit
 
 ## Questions bonus
 1. Pourquoi `li.innerHTML = texteUtilisateur` est-il dangereux ? Teste avec `<img src=x onerror=alert(1)>` en `innerHTML`, puis en `textContent`.
+Car il peut considérer le texte comme du code html et lancer du code Js.
+
 2. Pourquoi mettre un seul écouteur sur le `<ul>` plutôt qu'un par `<li>` ? Que se passe-t-il pour les tâches ajoutées plus tard ?
-3. Quelle différence entre `querySelector` et `getElementById` ? Entre `remove()` et `removeChild()` ?
+Pour manipuler toutes les tâches à partir de leur parent. ELles sont automatiquement prises en compte.
+
+3. Quelle différence entre `querySelector` et `getElementById` ? Entre `remove()` et `removeChild()` ? 
+querySelector permet de sélectionner un élément css grâce à son ID alors que getElementByID permet de sélectionner un élément html grâce a son ID. remove() supprime tous les éléments, alors que removeChild() supprime un élément passant par son parent.
+
 4. Que se passe-t-il si `localStorage` contient du JSON invalide ? Comment protéger ton code ?
+Cela va provoquer une erreur et pour protéger mon code, j'ai utilisé un try et un catch.
