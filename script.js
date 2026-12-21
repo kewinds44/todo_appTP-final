@@ -146,7 +146,13 @@ function updateCounter() {
   const remaining = list.querySelectorAll("li:not(.completed)").length;
 
   // TODO : écris le texte dans `counter` (textContent).
+
   //        Utilise "tâche restante" quand remaining vaut 0 ou 1, "tâches restantes" sinon.
+  if (remaining === 0 || remaining === 1) {
+    counter.textContent = remaining + " tâche restantes";
+  } else {
+      counter.textContent = remaining + " tâche restantes";
+  }
 }
 
 
