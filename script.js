@@ -160,8 +160,13 @@ function updateCounter() {
 clearBtn.addEventListener("click", () => {
   // TODO : sélectionne tous les li.completed (querySelectorAll) et supprime-les un par un
   //        (forEach + remove())
+  list.querySelectorAll("li.completed").forEach((li) => {
+    li.remove();
+  });
 
   // TODO : updateCounter() et saveTodos()
+  updateCounter();
+  saveTodos();
 });
 
 
