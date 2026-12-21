@@ -183,8 +183,15 @@ function saveTodos() {
   // TODO : parcours list.querySelectorAll("li") et, pour chaque <li>, ajoute un objet (push) :
   //   text      -> le texte de son élément ".todo-text"
   //   completed -> le <li> a-t-il la classe "completed" ?
+  list.querySelectorAll("li").forEach((li) => {
+    const text = li.querySelector(".todo-text").textContent;
+    const completed = li.classList.contains("completed");
+    
+    todos.push({text, completed});
+  });
 
   // TODO : sauvegarde-le : localStorage.setItem(STORAGE_KEY, JSON.stringify(todos))
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(todos));
 }
 
 function loadTodos() {
@@ -195,6 +202,18 @@ function loadTodos() {
   //        Pour chaque objet, ajoute createTodoItem(text, completed) à `list`.
   //        Entoure le parsing d'un try/catch : des données corrompues ne doivent pas
   //        faire planter l'appli (affiche l'erreur avec console.error et supprime la clé).
+  try {
+    const todos = JSON.parse(raw);
+    todos.forEach((todo) => {
+      const text = todo.text;
+      const completed = todo.completed;
+      const lis = createTodoItem(text, completed);
+      list.appendChild(lis);
+    });
+  } catch (error) {
+    console.error(error);
+    localStorage.removeItem(STORAGE_KEY);
+  }
 }
 
 
